@@ -1,23 +1,32 @@
 # vordeck
 
-My main landing page bootstrapped with [create-react-app](https://reactjs.org/docs/create-a-new-react-app.html) and [Typescript](https://www.typescriptlang.org/).
-Uses [react-router](https://reactrouter.com/) for routing and [ChakraUI](https://chakra-ui.com/) for themes and UI components.
-Deployed using [cloudflare pages](https://pages.cloudflare.com/).
+Personal website hosted at [vordeck.de](https://www.vordeck.de/) using [Cloudflare Pages](https://pages.cloudflare.com/).
 
-- [CRA_README.md](./CRA_README.md) original `create-react-app` README
-- [App.tsx](./src/App.tsx) entrypoint with lazy-loading routes in [Router.tsx](./src/Router.tsx)
-- [kns/](./src/kns/index.tsx) knowledge nugget pages
+Built with plain HTML, CSS, and minimal vanilla JS (no build step, frameworks, or package manager dependencies):
 
+- [public/index.html](./public/index.html) landing page (`/`)
+- [public/about.html](./public/about.html) about page (`/about`)
+- [public/ln.html](./public/ln.html) legal notice / Impressum (`/ln`)
+- [public/cp.html](./public/cp.html) cookie policy (`/cp`)
+- [public/styles.css](./public/styles.css) shared stylesheet
+- [public/carousel.js](./public/carousel.js) project carousel controls on `/about`
+- [public/assets/](./public/assets) images and SVG illustrations
+
+## Local Preview
+
+Serve `public/` with any static HTTP server, for example:
+
+```sh
+python3 -m http.server 8000 --directory public
+```
 
 ## Deploy Setup
 
-I followed the [getting startet tutorial](https://developers.cloudflare.com/pages/getting-started#adding-a-custom-domain)
-almost exactly:
+Deployed via [Cloudflare Pages](https://developers.cloudflare.com/pages/getting-started/):
 
-1. Connect github account to cloudflare pages
-2. Configured the deployment (`npm run build` with `/build` as output directory, I had to add envar `NODE_VERSION=17.9.1` to fix deployment)
-3. Run first deploy (>4min)
-4. Add custom domains (vordeck.de, www.vordeck.de). Will enter CNAMEs automatically.
-5. Set TLS policy to _strict_
+1. Connect GitHub repository to Cloudflare Pages
+2. Configure the deployment with **no build command** (empty) and `public` as the build output directory (no `NODE_VERSION` environment variable needed)
+3. Add custom domains (`vordeck.de`, `www.vordeck.de`)
+4. Set TLS policy to _strict_
 
-After that any push will trigger a redeploy.
+Any push to `main` triggers an immediate static deploy.
