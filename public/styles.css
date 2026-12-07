@@ -213,18 +213,80 @@ h6 {
 
 .logo-strip {
   background-color: var(--gray-50);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 30s linear infinite;
+}
+
+.logo-strip:hover .logo-track {
+  animation-play-state: paused;
+}
+
+.logo-group {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-evenly;
-  flex-wrap: wrap;
-  padding: 0 1rem;
+  flex-shrink: 0;
+  min-width: 100vw;
 }
 
-.logo-strip img {
-  margin: 2em 1em;
+.logo-group img {
+  margin: 2em 1.5em;
   width: auto;
-  display: inline-block;
+  display: block;
+  flex-shrink: 0;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-strip {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 0 1rem;
+  }
+
+  .logo-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .logo-group {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+  }
+
+  .logo-group[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .home-main {
