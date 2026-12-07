@@ -25,7 +25,7 @@ python3 -m http.server 8000 --directory public
 Deployed via [Cloudflare Pages](https://developers.cloudflare.com/pages/getting-started/):
 
 1. Connect GitHub repository to Cloudflare Pages
-2. Configure the deployment with **no build command** (empty) and `public` as the build output directory (no `NODE_VERSION` environment variable needed)
+2. Configure the deployment with **no build command** (empty) and `public` as the build output directory
 3. Add custom domains (`vordeck.de`, `www.vordeck.de`)
 4. Set TLS policy to _strict_
 
